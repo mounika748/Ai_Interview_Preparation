@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Interview Questions</h1>
+
+    <form method="POST">
+
+        {% for question in questions %}
+            <div class="question-box">
+                <h3>Question {{ loop.index }}</h3>
+
+                <p>{{ question.question }}</p>
+
+                <input
+                    type="text"
+                    name="q{{ loop.index0 }}"
+                    placeholder="Type your answer here"
+                    required
+                >
+            </div>
+            <br>
+        {% endfor %}
+
+        <button type="submit">Submit Answers</button>
+
+    </form>
+</div>
+
+</body>
+</html>

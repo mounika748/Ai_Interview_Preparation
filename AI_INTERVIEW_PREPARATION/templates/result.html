@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Interview Completed!</h1>
+
+    <h2>Your Score</h2>
+
+    <p>You answered <strong>{{ score }}</strong> out of <strong>{{ total }}</strong> questions correctly.</p>
+
+    {% if score|int == total %}
+        <h3>🎉 Excellent! Perfect Score!</h3>
+    {% elif score|int >= total // 2 %}
+        <h3>👍 Good Job! Keep Practicing.</h3>
+    {% else %}
+        <h3>📚 Keep Learning! Practice More.</h3>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('index') }}">
+        <button>Go to Home</button>
+    </a>
+
+    <a href="{{ url_for('interview') }}">
+        <button>Try Again</button>
+    </a>
+</div>
+
+</body>
+</html>
